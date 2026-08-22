@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shivneri | एक विचार • एक संकल्प</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#111212;
+    --card:#191b1b;
+    --card2:#202222;
+    --text:#f4f0e8;
+    --muted:#aaa79e;
+    --gold:#c9a45c;
+    --border:#303131;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial, sans-serif;
+    line-height:1.6;
+}
+
+button{
+    font:inherit;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(17,18,18,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav{
+    max-width:1050px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-mark{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:#090a0a;
+    border:1px solid var(--gold);
+    display:grid;
+    place-items:center;
+    color:var(--gold);
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo-text strong{
+    display:block;
+    font-size:19px;
+}
+
+.logo-text span{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.menu{
+    display:flex;
+    gap:22px;
+}
+
+.menu button{
+    background:none;
+    border:0;
+    color:var(--muted);
+    cursor:pointer;
+    font-size:13px;
+}
+
+.menu button:hover{
+    color:var(--gold);
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.container{
+    max-width:1050px;
+    margin:auto;
+    padding:35px 20px 100px;
+}
+
+/* HERO */
+
+.hero{
+    min-height:480px;
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:55px 35px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 85% 20%,rgba(201,164,92,.18),transparent 30%),
+        linear-gradient(135deg,#191b1b,#101111);
+}
+
+.hero:after{
+    content:"शिवनेरी";
+    position:absolute;
+    right:-30px;
+    top:70px;
+    font-size:100px;
+    font-weight:bold;
+    color:rgba(201,164,92,.035);
+    transform:rotate(-12deg);
+}
+
+.tag{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:clamp(40px,8vw,76px);
+    line-height:1.05;
+    max-width:700px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:600px;
+    font-size:15px;
+}
+
+.hero-btn{
+    margin-top:28px;
+    width:max-content;
+    padding:13px 20px;
+    border:1px solid var(--gold);
+    border-radius:12px;
+    background:var(--gold);
+    color:#17130b;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+
+.section{
+    margin-top:55px;
+}
+
+.section-head{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.section-head h2{
+    font-size:24px;
+}
+
+.section-head span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* VICHAR */
+
+.vichar{
+    background:linear-gradient(135deg,#211f1a,#171817);
+    border:1px solid #403728;
+    border-radius:22px;
+    padding:28px;
+}
+
+.vichar-label{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+
+.vichar p{
+    font-size:20px;
+    max-width:700px;
+}
+
+.vichar small{
+    display:block;
+    color:var(--muted);
+    margin-top:15px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+}
+
+.card-icon{
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:7px;
+    font-size:17px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* STORY */
+
+.story{
+    max-width:800px;
+}
+
+.story p{
+    color:#c1beb6;
+    margin-bottom:18px;
+}
+
+.quote{
+    border-left:3px solid var(--gold);
+    padding:18px 20px;
+    background:var(--card);
+    border-radius:0 15px 15px 0;
+    margin:25px 0;
+}
+
+/* PHOTO */
+
+.photo{
+    height:360px;
+    border-radius:22px;
+    border:1px dashed #62543a;
+    background:
+        radial-gradient(circle,#2b291f,#151616);
+    display:grid;
+    place-items:center;
+    text-align:center;
+    color:var(--muted);
+}
+
+.photo strong{
+    display:block;
+    color:var(--gold);
+    font-size:20px;
+    margin-bottom:5px;
+}
+
+/* CONTACT */
+
+.contact{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.contact a{
+    display:block;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+}
+
+.contact a:hover{
+    border-color:var(--gold);
+}
+
+.contact strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.contact span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:30px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .menu{
+        display:none;
+    }
+
+    .container{
+        padding:20px 15px 90px;
+    }
+
+    .hero{
+        min-height:500px;
+        padding:30px 22px;
+        border-radius:23px;
+    }
+
+    .hero h1{
+        font-size:43px;
+    }
+
+    .grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .contact{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:18px;
+    }
+
+    .photo{
+        height:300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+    <div class="logo-mark">शि</div>
+
+    <div class="logo-text">
+        <strong>Shivneri</strong>
+        <span>एक विचार • एक संकल्प</span>
+    </div>
+</div>
+
+<nav class="menu">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('story')">Our Story</button>
+    <button onclick="showPage('work')">Our Work</button>
+    <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+</div>
+
+</header>
+
+
+<!-- HOME -->
+
+<main id="home" class="page active">
+
+<div class="container">
+
+<section class="hero">
+
+<div class="tag">SHIVNERI • SOCIAL INITIATIVE</div>
+
+<h1>
+एक विचार से<br>
+एक यात्रा तक।
+</h1>
+
+<p>
+सेवा, सहयोग और सामाजिक जिम्मेदारी के साथ
+आगे बढ़ता हमारा परिवार।
+</p>
+
+<button class="hero-btn" onclick="showPage('story')">
+हमारी कहानी →
+</button>
+
+</section>
+
+
+<section class="section">
+
+<div class="section-head">
+<h2>आज का ShivVichar</h2>
+<span>DAILY THOUGHT</span>
+</div>
+
+<div class="vichar">
+
+<div class="vichar-label">
+✦ आज का विचार
+</div>
+
+<p>
+"अच्छे विचार ही अच्छे कर्मों की शुरुआत होते हैं।"
+</p>
+
+<small>— शिवनेरी</small>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<div class="section-head">
+<h2>हम क्या करते हैं</h2>
+<span>OUR WORK</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🩸</div>
+<h3>रक्तदान</h3>
+<p>
+जरूरत के समय रक्तदान के लिए
+स्वयंसेवकों को जोड़ने का प्रयास।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🍱</div>
+<h3>भोजन सेवा</h3>
+<p>
+जरूरतमंद क्षेत्रों में भोजन
+वितरण के लिए सामाजिक पहल।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🤝</div>
+<h3>सामाजिक कार्य</h3>
+<p>
+समाज के लिए छोटे लेकिन
+सार्थक प्रयास।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">❤️</div>
+<h3>सहयोग</h3>
+<p>
+मिलकर बेहतर करने और
+दूसरों की सहायता करने की कोशिश।
+</p>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<!-- STORY -->
+
+<section id="story" class="page">
+
+<div class="container">
+
+<div class="section-head">
+<h2>हमारी कहानी</h2>
+<span>OUR STORY</span>
+</div>
+
+<div class="story">
+
+<p>
+शिवनेरी केवल एक समूह नहीं, बल्कि एक दृष्टि
+और संकल्प का परिणाम है।
+</p>
+
+<div class="quote">
+हमारे बहुत प्रिय मित्र <strong>रविंद्र</strong> ने
+इस vision की कल्पना की थी।
+उनका सपना था कि हम सब मिलकर समाज के लिए
+कुछ ऐसा करें जिससे जरूरतमंद लोगों के जीवन
+में सकारात्मक बदलाव आए।
+</div>
+
+<p>
+आज रविंद्र हमारे बीच नहीं हैं, लेकिन उनका
+वह सपना और उनकी सोच आज भी हमारे साथ है।
+</p>
+
+<p>
+हमने उस vision को धीरे-धीरे एक वास्तविक
+रूप देना शुरू किया। हमारे सदस्यों ने रक्तदान,
+स्लम क्षेत्रों में भोजन वितरण तथा विभिन्न
+सामाजिक कार्यों में अपना योगदान देना शुरू किया।
+</p>
+
+<p>
+हमारे सदस्यों की मेहनत और sponsors तथा
+सहयोगियों के योगदान से आज शिवनेरी इस
+मुकाम तक पहुँच पाया है।
+</p>
+
+<p>
+हम भले ही वर्ष में केवल एक दिन किसी बड़े
+सामाजिक कार्य के लिए एकत्रित होकर कार्य करें,
+लेकिन समाज के लिए कुछ बेहतर करने का प्रयास
+हमेशा जारी रहेगा।
+</p>
+
+<h2 style="margin:35px 0 15px;">
+रविंद्र भाई की स्मृति में
+</h2>
+
+<div class="photo">
+<div>
+<strong>रविंद्र भाई</strong>
+<br>
+यहाँ उनकी वास्तविक फोटो जोड़ी जाएगी
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WORK -->
+
+<section id="work" class="page">
+
+<div class="container">
+
+<div class="section-head">
+<h2>हमारा कार्य</h2>
+<span>OUR WORK</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🩸</div>
+<h3>रक्तदान अभियान</h3>
+<p>
+रक्तदान के लिए इच्छुक लोगों को जोड़ना
+और आवश्यकता पड़ने पर उनसे संपर्क करना।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🍱</div>
+<h3>भोजन वितरण</h3>
+<p>
+जरूरतमंद क्षेत्रों में भोजन उपलब्ध कराने
+के लिए सामाजिक प्रयास।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🏘️</div>
+<h3>सामाजिक पहल</h3>
+<p>
+समाज से जुड़े छोटे-बड़े मुद्दों पर
+अपनी क्षमता के अनुसार कार्य करना।
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🤝</div>
+<h3>सहयोग</h3>
+<p>
+Members, sponsors और supporters के
+सहयोग से initiatives को आगे बढ़ाना।
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="page">
+
+<div class="container">
+
+<div class="section-head">
+<h2>हमसे जुड़ें</h2>
+<span>CONTACT</span>
+</div>
+
+<p style="color:var(--muted);max-width:650px;margin-bottom:25px;">
+अगर आप शिवनेरी से जुड़ना चाहते हैं,
+हमारे कार्यों में सहयोग करना चाहते हैं
+या हमसे संपर्क करना चाहते हैं, तो नीचे
+दिए गए माध्यमों से जुड़ सकते हैं।
+</p>
+
+<div class="contact">
+
+<a href="tel:+910000000000">
+<strong>📞 Phone</strong>
+<span>Contact Shivneri</span>
+</a>
+
+<a href="mailto:YOUR_EMAIL@example.com">
+<strong>✉️ Email</strong>
+<span>Official email</span>
+</a>
+
+<a href="https://instagram.com/" target="_blank">
+<strong>◎ Instagram</strong>
+<span>Follow Shivneri</span>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<strong>शिवनेरी</strong>
+<br>
+एक विचार • एक संकल्प
+<br><br>
+© 2026 Shivneri. All rights reserved.
+
+</footer>
+
+
+<script>
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(function(section){
+        section.classList.remove("active");
+    });
+
+    const selected = document.getElementById(page);
+
+    if(selected){
+        selected.classList.add("active");
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+    }
+}
+
+</script>
+
+</body>
+  </html>
